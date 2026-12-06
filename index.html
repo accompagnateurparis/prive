@@ -334,10 +334,11 @@
       <p class="small" style="margin-top:20px">Disponible 7j/7, 24h/24, sur réservation. Services réservés aux personnes majeures, strictement non sexuels.</p>
     </div>
 
-    <form id="booking" action="https://formsubmit.co/ajax/contact@accompagnateurparis.fr" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Nouvelle demande de réservation">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+    <form id="booking" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="CLE-WEB3FORMS">
+      <input type="hidden" name="subject" value="Nouvelle demande de réservation (site privé)">
+      <input type="hidden" name="from_name" value="Gentleman sur mesure">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">
       <div class="row2">
         <div><label for="prenom">Prénom ou pseudo *</label><input id="prenom" name="prenom" required></div>
         <div><label for="sexe">Vous êtes *</label>
@@ -350,6 +351,7 @@
         <div><label for="tel">Téléphone *</label><input id="tel" name="telephone" type="tel" placeholder="06 12 34 56 78" required></div>
       </div>
       <div><label for="email">E-mail *</label><input id="email" type="email" name="email" required><p class="form-hint">Indispensable : c'est à cette adresse que nous enverrons l'invitation à l'appel vidéo (Google Meet). Vous préférez ne pas donner votre adresse personnelle, ce que nous comprenons ? <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">Créez une adresse Gmail</a> : c'est gratuit et ça prend deux minutes.</p></div>
+      <div><label for="email2">Confirmez votre e-mail *</label><input id="email2" type="email" autocomplete="off" required></div>
       <div class="row2">
         <div><label for="dispo1">Créneau n°1 pour l'appel vidéo *</label><input id="dispo1" type="datetime-local" name="creneau_1" required></div>
         <div><label for="dispo2">Créneau n°2 pour l'appel vidéo *</label><input id="dispo2" type="datetime-local" name="creneau_2" required></div>
@@ -506,6 +508,11 @@
     if(isNaN(age) || age < 18){ err.textContent='Ce service est réservé aux personnes majeures.'; err.hidden=false; return; }
 
     if(/Victor|Arthur|Louis/.test(qui.value) && villeSel.value !== 'Paris intra-muros'){ err.textContent='Victor, Arthur et Louis accompagnent uniquement à Paris intra-muros. Choisissez Charles ou « Peu importe » pour une autre ville.'; err.hidden=false; return; }
+    var em=document.getElementById('email'), em2=document.getElementById('email2');
+    if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value.trim())){ err.textContent='Merci d’indiquer une adresse e-mail valide.'; err.hidden=false; em.focus(); return; }
+    if(em.value.trim().toLowerCase()!==em2.value.trim().toLowerCase()){ err.textContent='Les deux adresses e-mail ne correspondent pas.'; err.hidden=false; em2.focus(); return; }
+    var telEl=document.getElementById('tel'), td=telEl.value.replace(/[\s.\-()\/]/g,'');
+    if(!/^(\+|00)?\d{8,15}$/.test(td) || (/^0[1-9]/.test(td) && td.length!==10)){ err.textContent='Numéro de téléphone invalide : vérifiez-le, avec l’indicatif du pays pour un numéro étranger (ex. +44 7700 900123).'; err.hidden=false; telEl.focus(); return; }
     var data = new FormData(f);
     var sum = data.get('accompagnateur').split(' (')[0] + ' · ' + (data.get('activite')==='Autre' ? data.get('activite_autre') : data.get('activite'))
       + ' · ' + data.get('ville') + ' · le ' + new Date(data.get('date')).toLocaleDateString('fr-FR') + ' à ' + data.get('heure')
@@ -513,9 +520,9 @@
     document.getElementById('modal-sum').textContent = sum;
 
     function done(){ modal.hidden=false; document.body.style.overflow='hidden'; f.reset(); autreWrap.hidden=true; updatePrice(); }
-    if(f.action.indexOf('VOTRE-ID') !== -1){ done(); return; } // formulaire pas encore branché
+    if(data.get('access_key')==='CLE-WEB3FORMS'){ var body=[]; data.forEach(function(v,k){ if(k!=='access_key'&&k!=='botcheck'&&v) body.push(k+' : '+v); }); location.href='mailto:contact@accompagnateurparis.fr?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(body.join('\n')); return; }
     fetch(f.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
-      .then(function(r){ if(r.ok) done(); else throw 0; })
+      .then(function(r){ return r.json().then(function(j){ if(r.ok && j.success!==false) done(); else throw 0; }); })
       .catch(function(){ err.textContent='L’envoi a échoué. Réessayez dans quelques instants ou écrivez-nous à contact@accompagnateurparis.fr.'; err.hidden=false; });
   });
 

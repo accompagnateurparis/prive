@@ -14,7 +14,7 @@
         '\nPrénom : ' + g('prenom') +
         '\nActivité : ' + (g('activite_autre') || g('activite')) +
         '\nDate : ' + g('date') + ' ' + g('heure') +
-        '\nAccompagnateur : ' + (g('accompagnateur') || 'au choix') +
+        '\nUrgence : ' + (g('urgence') || '?') + '\nBesoin : ' + (g('besoin') || '?') + '\nAccompagnateur : ' + (g('accompagnateur') || 'au choix') +
         '\nDétails complets dans la boîte mail.';
       var u = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(WA_PHONE) + '&text=' + encodeURIComponent(txt) + '&apikey=' + encodeURIComponent(WA_KEY);
       var img = new Image(); img.src = u;

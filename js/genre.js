@@ -24,6 +24,8 @@
     ko: ['귀하는 *', '선택…', '여성', '남성', '메시지를 보내 주셔서 정말 감사합니다!', '진심으로 죄송합니다. 저희 동행자는 여성만 동행합니다. 연락해 주셔서 정말 감사드리며, 찾고 계신 동행, 친구, 나들이, 멋진 만남을 꼭 찾으시길 진심으로 바랍니다. 늘 건강하세요!', '닫기']
   };
 
+  var Q = {"fr": ["Degré d'urgence *", "Très urgent (aujourd'hui ou demain)", "Moyennement urgent (dans 2 à 4 jours)", "Pas urgent (dans 5 jours ou plus)", "Votre besoin *", "Un simple besoin ponctuel, pour une activité", "Je souffre de solitude"], "en": ["How urgent is it? *", "Very urgent (today or tomorrow)", "Fairly urgent (in 2 to 4 days)", "Not urgent (in 5 days or more)", "Your need *", "A one-off need, for an activity", "I suffer from loneliness"], "de": ["Dringlichkeit *", "Sehr dringend (heute oder morgen)", "Mittel (in 2 bis 4 Tagen)", "Nicht dringend (in 5 Tagen oder später)", "Ihr Anliegen *", "Ein einmaliger Wunsch, für eine Aktivität", "Ich leide unter Einsamkeit"], "es": ["Grado de urgencia *", "Muy urgente (hoy o mañana)", "Moderadamente urgente (en 2 a 4 días)", "No urgente (en 5 días o más)", "Su necesidad *", "Una necesidad puntual, para una actividad", "Sufro de soledad"], "it": ["Grado di urgenza *", "Molto urgente (oggi o domani)", "Abbastanza urgente (tra 2 e 4 giorni)", "Non urgente (tra 5 giorni o più)", "La sua esigenza *", "Un’esigenza occasionale, per un’attività", "Soffro di solitudine"], "pt": ["Grau de urgência *", "Muito urgente (hoje ou amanhã)", "Moderadamente urgente (em 2 a 4 dias)", "Não urgente (em 5 dias ou mais)", "A sua necessidade *", "Uma necessidade pontual, para uma atividade", "Sofro de solidão"], "ru": ["Срочность *", "Очень срочно (сегодня или завтра)", "Средне (через 2–4 дня)", "Не срочно (через 5 дней и более)", "Ваша потребность *", "Разовая потребность, для занятия", "Я страдаю от одиночества"], "uk": ["Терміновість *", "Дуже терміново (сьогодні або завтра)", "Середньо (через 2–4 дні)", "Не терміново (через 5 днів і більше)", "Ваша потреба *", "Разова потреба, для заходу", "Я страждаю від самотності"], "sv": ["Hur brådskande? *", "Mycket brådskande (i dag eller i morgon)", "Ganska brådskande (om 2–4 dagar)", "Inte brådskande (om 5 dagar eller mer)", "Ditt behov *", "Ett enstaka behov, för en aktivitet", "Jag lider av ensamhet"], "no": ["Hvor haster det? *", "Haster veldig (i dag eller i morgen)", "Haster litt (om 2–4 dager)", "Haster ikke (om 5 dager eller mer)", "Ditt behov *", "Et enkeltstående behov, for en aktivitet", "Jeg lider av ensomhet"], "da": ["Hvor hurtigt? *", "Meget hurtigt (i dag eller i morgen)", "Middel (om 2–4 dage)", "Ikke travlt (om 5 dage eller mere)", "Dit behov *", "Et enkeltstående behov, til en aktivitet", "Jeg lider af ensomhed"], "fi": ["Kiireellisyys *", "Erittäin kiireellinen (tänään tai huomenna)", "Melko kiireellinen (2–4 päivän päästä)", "Ei kiireellinen (5 päivän tai yli päästä)", "Tarpeesi *", "Kertaluonteinen tarve, aktiviteettiin", "Kärsin yksinäisyydestä"], "is": ["Hversu brýnt? *", "Mjög brýnt (í dag eða á morgun)", "Nokkuð brýnt (eftir 2–4 daga)", "Ekki brýnt (eftir 5 daga eða meira)", "Þín þörf *", "Einstök þörf, fyrir viðburð", "Ég þjáist af einmanaleika"], "ar": ["درجة الاستعجال *", "عاجل جدًا (اليوم أو غدًا)", "عاجل نوعًا ما (خلال 2 إلى 4 أيام)", "غير عاجل (بعد 5 أيام أو أكثر)", "حاجتك *", "حاجة عرضية لنشاط ما", "أعاني من الوحدة"], "he": ["מידת דחיפות *", "דחוף מאוד (היום או מחר)", "דחוף במידה (בעוד 2–4 ימים)", "לא דחוף (בעוד 5 ימים או יותר)", "הצורך שלך *", "צורך חד-פעמי, לפעילות", "אני סובלת מבדידות"], "hi": ["कितना ज़रूरी है? *", "बहुत ज़रूरी (आज या कल)", "मध्यम (2 से 4 दिनों में)", "ज़रूरी नहीं (5 या अधिक दिनों में)", "आपकी ज़रूरत *", "किसी गतिविधि के लिए एक बार की ज़रूरत", "मैं अकेलेपन से पीड़ित हूँ"], "zh": ["紧急程度 *", "非常紧急（今天或明天）", "一般紧急（2至4天内）", "不紧急（5天或以后）", "您的需求 *", "一次性需求，参加某项活动", "我饱受孤独之苦"], "ja": ["緊急度 *", "とても急ぎ（今日または明日）", "やや急ぎ（2〜4日後）", "急ぎではない（5日以上先）", "ご希望の内容 *", "アクティビティのための一度きりの依頼", "孤独に悩んでいます"], "ko": ["긴급도 *", "매우 긴급 (오늘 또는 내일)", "보통 (2~4일 후)", "긴급하지 않음 (5일 이상 후)", "필요 사항 *", "활동을 위한 일회성 요청", "외로움으로 힘들어요"]};
+
   function langue() {
     var l = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
     if (l === 'nb' || l === 'nn') l = 'no';
@@ -77,6 +79,24 @@
     if (cache) { cache.parentNode.insertBefore(wrap, cache); cache.remove(); }
     else { var first = f.querySelector('#prenom'); (first ? first.closest('div') : f.firstChild).before(wrap); }
 
+    var q = Q[langue()] || Q.en;
+    function menu(id, name, label, opts, vals) {
+      var d = document.createElement('div');
+      var l = document.createElement('label'); l.htmlFor = id; l.textContent = label;
+      var s = document.createElement('select'); s.id = id; s.name = name; s.required = true;
+      s.append(new Option(t[1], ''));
+      opts.forEach(function (o, i) { s.append(new Option(o, vals[i])); });
+      d.append(l, s); return d;
+    }
+    var mUrg = menu('urgence', 'urgence', q[0], [q[1], q[2], q[3]], ['Très urgent (aujourd’hui ou demain)', 'Moyennement urgent (2 à 4 jours)', 'Pas urgent (5 jours ou plus)']);
+    var mBes = menu('besoin', 'besoin', q[4], [q[5], q[6]], ['Besoin ponctuel pour une activité', 'Souffre de solitude']);
+    var duo = document.createElement('div');
+    var refRow = f.querySelector('#prenom'); refRow = refRow && refRow.parentNode.parentNode;
+    duo.className = refRow && refRow !== f ? refRow.className : '';
+    duo.append(mUrg, mBes);
+    var ancre = f.querySelector('#date'); ancre = ancre && ancre.parentNode.parentNode;
+    if (ancre && ancre !== f) ancre.before(duo); else f.querySelector('[type=submit]').before(duo);
+
     document.addEventListener('submit', function (e) {
       if (e.target !== f) return;
       if (sel.value === 'Homme') {
@@ -84,9 +104,10 @@
         envoyer(new FormData(f));
         f.reset();
         popup(t);
-      } else if (!sel.value) {
+      } else if (!sel.value || !mUrg.lastChild.value || !mBes.lastChild.value) {
+        var vide = !sel.value ? sel : !mUrg.lastChild.value ? mUrg.lastChild : mBes.lastChild;
         e.preventDefault(); e.stopImmediatePropagation();
-        sel.focus(); sel.reportValidity && sel.reportValidity();
+        vide.focus(); vide.reportValidity && vide.reportValidity();
       }
     }, true);
 

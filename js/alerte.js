@@ -1,8 +1,8 @@
 /* Alerte WhatsApp à chaque demande de réservation (CallMeBot, gratuit, usage personnel).
    Renseigner WA_PHONE (format +33612345678) et WA_KEY pour l'activer. Vide = désactivé. */
 (function(){
-  var WA_PHONE = '';
-  var WA_KEY = '';
+  var WA_PHONE = '+33780993039';
+  var WA_KEY = '8220557';
   window.alerteWA = function(data){
     try{
       if(!WA_PHONE || !WA_KEY) return;

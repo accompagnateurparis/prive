@@ -1,6 +1,6 @@
 /* Question « Vous êtes : une femme / un homme », pop-up pour les hommes, et copie de chaque demande dans le back-office. */
 (function () {
-  var BACK_URL = '';
+  var BACK_URL = 'https://script.google.com/macros/s/AKfycbzrt763-4VunmhBk-OIJdeJzwcrYzuQJxhcLe_0B9Q3do2lNJiO1aGvlp5RxpVmnyfv/exec';
 
   var T = {
     fr: ['Vous êtes *', 'Choisir…', 'Une femme', 'Un homme', 'Merci beaucoup pour votre message !', 'Nous sommes sincèrement désolés : nos accompagnateurs accompagnent uniquement les femmes. Votre démarche nous touche, et nous espérons de tout cœur que vous trouverez la compagnie que vous cherchez, un ami, une sortie, une belle rencontre. Prenez bien soin de vous !', 'Fermer'],
